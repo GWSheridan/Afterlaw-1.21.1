@@ -16,7 +16,7 @@ import java.util.UUID;
 
 final class SurveyData extends SavedData {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final int SCHEMA = 1;
+    private static final int SCHEMA = 2;
     private static final Factory<SurveyData> FACTORY = new Factory<>(SurveyData::new, SurveyData::load, null);
 
     private final Map<UUID, ObserverProgress> observers = new HashMap<>();
@@ -31,17 +31,15 @@ final class SurveyData extends SavedData {
         SurveyData data = new SurveyData();
         try {
             int version = tag.contains("schema") ? integer(tag, "schema") : 0;
-            switch (version) {
-                case 0 -> {
-                    // Unversioned surveys only stored readings. The v1 settings use defaults.
-                    data.readObservers(compound(tag, "observers"));
-                    data.setDirty();
-                }
-                case SCHEMA -> {
-                    data.settings = new SurveySettings(integer(tag, "range"), integer(tag, "concurrent"));
-                    data.readObservers(compound(tag, "observers"));
-                }
-                default -> throw new IllegalArgumentException("Unsupported survey schema " + version);
+            if (version < 0 || version > SCHEMA) {
+                throw new IllegalArgumentException("Unsupported survey schema " + version);
+            }
+            if (version >= 1) {
+                data.settings = new SurveySettings(integer(tag, "range"), integer(tag, "concurrent"));
+            }
+            data.readObservers(compound(tag, "observers"), version);
+            if (version < SCHEMA) {
+                data.setDirty();
             }
         } catch (IllegalArgumentException exception) {
             LOGGER.error("AFTERLAW survey data is read-only: {}", exception.getMessage());
@@ -50,11 +48,14 @@ final class SurveyData extends SavedData {
         return data;
     }
 
-    private void readObservers(CompoundTag players) {
+    private void readObservers(CompoundTag players, int version) {
         for (String id : players.getAllKeys()) {
             CompoundTag samples = compound(players, id);
-            observers.put(UUID.fromString(id),
-                new ObserverProgress(integer(samples, "near"), integer(samples, "far")));
+            var baseline = new ObserverProgress.Samples(integer(samples, "near"), integer(samples, "far"));
+            var field = version >= 2
+                ? new ObserverProgress.Samples(integer(samples, "field_near"), integer(samples, "field_far"))
+                : ObserverProgress.Samples.EMPTY;
+            observers.put(UUID.fromString(id), new ObserverProgress(baseline, field));
         }
     }
 
@@ -92,12 +93,12 @@ final class SurveyData extends SavedData {
         return observers.getOrDefault(player, ObserverProgress.EMPTY);
     }
 
-    ObserverProgress observe(UUID player, int distance, int ticks) {
+    ObserverProgress observe(UUID player, int distance, int ticks, boolean field) {
         if (readOnly()) {
             throw new IllegalStateException("Survey data is read-only");
         }
         ObserverProgress before = progress(player);
-        ObserverProgress after = before.observe(distance, ticks);
+        ObserverProgress after = before.observe(distance, ticks, field);
         if (after != before) {
             observers.put(player, after);
             setDirty();
@@ -116,8 +117,10 @@ final class SurveyData extends SavedData {
         CompoundTag players = new CompoundTag();
         observers.forEach((id, samples) -> {
             CompoundTag entry = new CompoundTag();
-            entry.putInt("near", samples.nearTicks());
-            entry.putInt("far", samples.farTicks());
+            entry.putInt("near", samples.baseline().nearTicks());
+            entry.putInt("far", samples.baseline().farTicks());
+            entry.putInt("field_near", samples.field().nearTicks());
+            entry.putInt("field_far", samples.field().farTicks());
             players.put(id.toString(), entry);
         });
         tag.put("observers", players);

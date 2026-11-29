@@ -7,6 +7,8 @@
   "advancement.afterlaw.first_measurement.description": "Record a test weight's flight time in either survey band.",
   "advancement.afterlaw.observer.title": "The Observer",
   "advancement.afterlaw.observer.description": "Compare short and long test-weight drops with the Plumb Gauge.",
+  "advancement.afterlaw.field_calibration.title": "Field Calibration",
+  "advancement.afterlaw.field_calibration.description": "Complete The Observer and measure a drop of at least four blocks from a powered amethyst platform.",
   "message.afterlaw.survey.released": "Test weight released",
   "message.afterlaw.survey.active": "Your test weight is still falling.",
   "message.afterlaw.survey.busy": "The server has reached its active test weight limit.",
@@ -17,6 +19,8 @@
   "message.afterlaw.survey.read_only": "AFTERLAW survey data could not be read. Check the server log.",
   "message.afterlaw.survey.impact": "Drop %s blocks · %s ticks · Short %s · Long %s",
   "message.afterlaw.survey.progress": "Gravity survey · Short %s · Long %s · Range %s",
+  "message.afterlaw.survey.field_impact": "Field drop %s blocks · %s ticks · Short %s · Long %s",
+  "message.afterlaw.survey.field_progress": "Field survey · Short %s · Long %s · Range %s",
   "message.afterlaw.survey.unmeasured": "—",
   "message.afterlaw.survey.ticks": "%st",
   "message.afterlaw.settings": "Survey range %s blocks, up to %s simultaneous test weights."

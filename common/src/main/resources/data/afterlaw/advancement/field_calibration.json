@@ -1,0 +1,14 @@
+{
+  "parent": "afterlaw:observer",
+  "display": {
+    "icon": {"id": "afterlaw:plumb_gauge"},
+    "title": {"translate": "advancement.afterlaw.field_calibration.title"},
+    "description": {"translate": "advancement.afterlaw.field_calibration.description"},
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {"trigger": "minecraft:impossible"}
+  }
+}

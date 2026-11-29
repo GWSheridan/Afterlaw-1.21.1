@@ -3,6 +3,7 @@ package io.github.gwsheridan.afterlaw.game;
 import io.github.gwsheridan.afterlaw.api.AfterlawApi;
 import io.github.gwsheridan.afterlaw.foundation.FreeFall;
 import io.github.gwsheridan.afterlaw.foundation.ObserverProgress;
+import io.github.gwsheridan.afterlaw.foundation.ProbeLawEngine;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -30,12 +31,15 @@ public final class SurveyServer {
     private static final String CRITERION = "survey";
 
     private final Map<UUID, Probe> probes = new HashMap<>();
+    private final ProbeLawEngine laws;
 
-    private SurveyServer() {}
+    private SurveyServer(ProbeLawEngine laws) {
+        this.laws = laws;
+    }
 
     public static void start(MinecraftServer server) {
         AfterlawApi.finishRegistration();
-        SERVERS.put(server, new SurveyServer());
+        SERVERS.put(server, new SurveyServer(new ProbeLawEngine(AfterlawApi.probeLaws())));
     }
 
     public static void stop(MinecraftServer server) {
@@ -69,7 +73,8 @@ public final class SurveyServer {
             return false;
         }
         int limit = data.settings().maximumBlocks();
-        survey.probes.put(player.getUUID(), new Probe(level, origin, limit * 1_000, send));
+        int gravity = survey.laws.gravity(FoundationEnvironment.sample(player));
+        survey.probes.put(player.getUUID(), new Probe(level, origin, limit * 1_000, gravity, send));
         actionBar(player, "released");
         return true;
     }
@@ -82,30 +87,33 @@ public final class SurveyServer {
         }
     }
 
-    static void sendStatus(ServerPlayer player, SurveyData data, BiConsumer<ServerPlayer, SurveyReport> send) {
+    static void sendStatus(ServerPlayer player, SurveyData data, boolean field, BiConsumer<ServerPlayer, SurveyReport> send) {
         var progress = data.progress(player.getUUID());
         awardDiscoveries(player, progress);
-        send.accept(player, new SurveyReport(0, 0, progress, data.settings().maximumBlocks()));
+        send.accept(player, new SurveyReport(0, 0, progress.samples(field), data.settings().maximumBlocks(), field));
     }
 
-    private static void record(ServerPlayer player, int distance, int ticks,
+    private static void record(ServerPlayer player, int distance, int ticks, boolean field,
                                BiConsumer<ServerPlayer, SurveyReport> send) {
         SurveyData data = SurveyData.get(player.server);
         if (data.readOnly()) {
             actionBar(player, "read_only");
             return;
         }
-        var progress = data.observe(player.getUUID(), distance, ticks);
+        var progress = data.observe(player.getUUID(), distance, ticks, field);
         awardDiscoveries(player, progress);
-        send.accept(player, new SurveyReport(distance, ticks, progress, data.settings().maximumBlocks()));
+        send.accept(player, new SurveyReport(distance, ticks, progress.samples(field), data.settings().maximumBlocks(), field));
     }
 
     private static void awardDiscoveries(ServerPlayer player, ObserverProgress progress) {
-        if (progress.nearTicks() != 0 || progress.farTicks() != 0) {
+        if (progress.baseline().recorded()) {
             award(player, "first_measurement");
         }
-        if (progress.complete()) {
+        if (progress.baseline().complete()) {
             award(player, "observer");
+        }
+        if (progress.calibrated()) {
+            award(player, "field_calibration");
         }
     }
 
@@ -135,13 +143,15 @@ public final class SurveyServer {
         private final ServerLevel level;
         private final Vec3 origin;
         private final int limit;
+        private final int gravity;
         private final BiConsumer<ServerPlayer, SurveyReport> send;
         private FreeFall fall = FreeFall.RELEASED;
 
-        private Probe(ServerLevel level, Vec3 origin, int limit, BiConsumer<ServerPlayer, SurveyReport> send) {
+        private Probe(ServerLevel level, Vec3 origin, int limit, int gravity, BiConsumer<ServerPlayer, SurveyReport> send) {
             this.level = level;
             this.origin = origin;
             this.limit = limit;
+            this.gravity = gravity;
             this.send = send;
         }
 
@@ -154,7 +164,7 @@ public final class SurveyServer {
                 return true;
             }
             Vec3 from = origin.add(0, -fall.distance() / 1000.0, 0);
-            fall = fall.step(limit);
+            fall = fall.step(limit, gravity);
             Vec3 to = origin.add(0, -fall.distance() / 1000.0, 0);
             var hit = clip(level, from, to);
             if (hit.getType() == HitResult.Type.BLOCK) {
@@ -165,7 +175,7 @@ public final class SurveyServer {
                 Vec3 location = hit.getLocation();
                 int distance = (int) Math.round((origin.y - location.y) * 1000);
                 level.playSound(null, hit.getBlockPos(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.6f, 0.9f);
-                record(player, distance, fall.ticks(), send);
+                record(player, distance, fall.ticks(), gravity != ProbeLawEngine.BASE_GRAVITY, send);
                 return true;
             }
             if (fall.distance() >= limit || fall.ticks() >= FreeFall.MAX_TICKS || to.y < level.getMinBuildHeight()) {

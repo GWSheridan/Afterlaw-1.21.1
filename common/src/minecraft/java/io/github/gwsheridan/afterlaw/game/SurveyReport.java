@@ -10,19 +10,19 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.Locale;
 
-public record SurveyReport(int distance, int ticks, int nearTicks, int farTicks, int range)
+public record SurveyReport(int distance, int ticks, int nearTicks, int farTicks, int range, boolean field)
     implements CustomPacketPayload {
-    public static final Type<SurveyReport> TYPE = new Type<>(Afterlaw.id("survey_report"));
+    public static final Type<SurveyReport> TYPE = new Type<>(Afterlaw.id("survey_report_v2"));
     public static final StreamCodec<RegistryFriendlyByteBuf, SurveyReport> CODEC =
         StreamCodec.ofMember(SurveyReport::write, SurveyReport::read);
 
-    public SurveyReport(int distance, int ticks, ObserverProgress progress, int range) {
-        this(distance, ticks, progress.nearTicks(), progress.farTicks(), range);
+    public SurveyReport(int distance, int ticks, ObserverProgress.Samples samples, int range, boolean field) {
+        this(distance, ticks, samples.nearTicks(), samples.farTicks(), range, field);
     }
 
     private static SurveyReport read(FriendlyByteBuf buffer) {
         return new SurveyReport(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(),
-            buffer.readVarInt(), buffer.readVarInt());
+            buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean());
     }
 
     private void write(FriendlyByteBuf buffer) {
@@ -31,6 +31,7 @@ public record SurveyReport(int distance, int ticks, int nearTicks, int farTicks,
         buffer.writeVarInt(nearTicks);
         buffer.writeVarInt(farTicks);
         buffer.writeVarInt(range);
+        buffer.writeBoolean(field);
     }
 
     @Override
@@ -41,10 +42,11 @@ public record SurveyReport(int distance, int ticks, int nearTicks, int farTicks,
     public void display(Player player) {
         Component shortDrop = sample(nearTicks);
         Component longDrop = sample(farTicks);
+        String prefix = field ? "message.afterlaw.survey.field_" : "message.afterlaw.survey.";
         Component message = ticks > 0
-            ? Component.translatable("message.afterlaw.survey.impact",
+            ? Component.translatable(prefix + "impact",
                 String.format(Locale.ROOT, "%.2f", distance / 1000.0), ticks, shortDrop, longDrop)
-            : Component.translatable("message.afterlaw.survey.progress", shortDrop, longDrop, range);
+            : Component.translatable(prefix + "progress", shortDrop, longDrop, range);
         player.displayClientMessage(message, true);
     }
 

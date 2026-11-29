@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -13,15 +14,21 @@ import java.util.TreeMap;
  */
 public final class AfterlawApi {
     /** Semantic version of the Developer API. */
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.2.0";
     /** Identifier for the built-in Gravity discipline. */
     public static final Identifier GRAVITY = Identifier.parse("afterlaw:gravity");
+    /** Maximum number of probe rules evaluated per release, including built-in rules. */
+    public static final int MAX_PROBE_LAWS = 32;
 
     private static final NavigableMap<Identifier, Discipline> DISCIPLINES = new TreeMap<>();
+    private static final NavigableMap<Identifier, ProbeLaw> PROBE_LAWS = new TreeMap<>();
     private static boolean registrationClosed;
 
     static {
         DISCIPLINES.put(GRAVITY, new Discipline(GRAVITY, "discipline.afterlaw.gravity", 0x9565ec));
+        var amethyst = new ProbeLaw(Identifier.parse("afterlaw:amethyst_field"), GRAVITY,
+            Set.of(ProbeCondition.COUPLED, ProbeCondition.POWERED), Set.of(ProbeCondition.GROUNDED), -20);
+        PROBE_LAWS.put(amethyst.id(), amethyst);
     }
 
     private AfterlawApi() {}
@@ -62,7 +69,38 @@ public final class AfterlawApi {
     }
 
     /**
-     * Closes discipline registration for this process. Repeated calls have no effect.
+     * Registers a probe rule during common initialization, after registering its discipline.
+     * @param law immutable rule using the contributing mod's namespace
+     * @throws IllegalArgumentException if the discipline is unknown or the rule ID is reserved or repeated
+     * @throws IllegalStateException if registration has closed or the rule limit has been reached
+     */
+    public static synchronized void registerProbeLaw(ProbeLaw law) {
+        Objects.requireNonNull(law, "law");
+        if (registrationClosed) {
+            throw new IllegalStateException("AFTERLAW probe law registration has closed");
+        }
+        if (law.id().namespace().equals("afterlaw") || PROBE_LAWS.containsKey(law.id())) {
+            throw new IllegalArgumentException("Reserved or already registered AFTERLAW probe law " + law.id());
+        }
+        if (!DISCIPLINES.containsKey(law.discipline())) {
+            throw new IllegalArgumentException("Unknown discipline for AFTERLAW probe law " + law.id());
+        }
+        if (PROBE_LAWS.size() >= MAX_PROBE_LAWS) {
+            throw new IllegalStateException("AFTERLAW probe law limit reached");
+        }
+        PROBE_LAWS.put(law.id(), law);
+    }
+
+    /**
+     * Returns the probe rules registered at the time of the call.
+     * @return an immutable snapshot ordered by namespace and path
+     */
+    public static synchronized List<ProbeLaw> probeLaws() {
+        return List.copyOf(PROBE_LAWS.values());
+    }
+
+    /**
+     * Closes discipline and probe law registration for this process. Repeated calls have no effect.
      * For use by AFTERLAW's loader adapters when the first game session starts.
      */
     public static synchronized void finishRegistration() {

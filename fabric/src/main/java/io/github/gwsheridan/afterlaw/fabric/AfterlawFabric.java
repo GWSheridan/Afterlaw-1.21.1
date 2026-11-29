@@ -14,6 +14,8 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTabs;
 
 public final class AfterlawFabric implements ModInitializer {
@@ -21,13 +23,21 @@ public final class AfterlawFabric implements ModInitializer {
     public void onInitialize() {
         PayloadTypeRegistry.playS2C().register(SurveyReport.TYPE, SurveyReport.CODEC);
         var gauge = Registry.register(BuiltInRegistries.ITEM, Afterlaw.PLUMB_GAUGE,
-            new PlumbGauge(ServerPlayNetworking::send));
+            new PlumbGauge(AfterlawFabric::sendReport));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
             .register(group -> group.accept(gauge));
         CommandRegistrationCallback.EVENT.register((commands, registries, environment) ->
-            SurveyCommands.register(commands, ServerPlayNetworking::send));
+            SurveyCommands.register(commands, AfterlawFabric::sendReport));
         ServerLifecycleEvents.SERVER_STARTED.register(SurveyServer::start);
         ServerLifecycleEvents.SERVER_STOPPED.register(SurveyServer::stop);
         ServerTickEvents.END_SERVER_TICK.register(SurveyServer::tick);
+    }
+
+    private static void sendReport(ServerPlayer player, SurveyReport report) {
+        if (ServerPlayNetworking.canSend(player, SurveyReport.TYPE)) {
+            ServerPlayNetworking.send(player, report);
+        } else {
+            player.displayClientMessage(Component.literal("Use the server's AFTERLAW version to view survey readings."), true);
+        }
     }
 }

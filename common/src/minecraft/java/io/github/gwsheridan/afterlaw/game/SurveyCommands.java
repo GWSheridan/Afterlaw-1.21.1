@@ -2,6 +2,7 @@ package io.github.gwsheridan.afterlaw.game;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.gwsheridan.afterlaw.foundation.SurveySettings;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -16,16 +17,8 @@ public final class SurveyCommands {
     public static void register(CommandDispatcher<CommandSourceStack> commands,
                                 BiConsumer<ServerPlayer, SurveyReport> send) {
         commands.register(Commands.literal("afterlaw")
-            .then(Commands.literal("survey").executes(context -> {
-                var source = context.getSource();
-                var player = source.getPlayerOrException();
-                var data = SurveyData.get(source.getServer());
-                if (data.readOnly()) {
-                    return readOnly(source);
-                }
-                SurveyServer.sendStatus(player, data, send);
-                return 1;
-            }))
+            .then(Commands.literal("survey").executes(context -> survey(context.getSource(), false, send))
+                .then(Commands.literal("field").executes(context -> survey(context.getSource(), true, send))))
             .then(Commands.literal("settings").requires(source -> source.hasPermission(2))
                 .executes(context -> show(context.getSource(), SurveyData.get(context.getSource().getServer())))
                 .then(Commands.literal("range").then(Commands.argument("blocks", IntegerArgumentType.integer(
@@ -34,6 +27,17 @@ public final class SurveyCommands {
                 .then(Commands.literal("probes").then(Commands.argument("count", IntegerArgumentType.integer(
                         1, SurveySettings.MAXIMUM_PROBES))
                     .executes(context -> configureProbes(context.getSource(), IntegerArgumentType.getInteger(context, "count")))))));
+    }
+
+    private static int survey(CommandSourceStack source, boolean field,
+                              BiConsumer<ServerPlayer, SurveyReport> send) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        var data = SurveyData.get(source.getServer());
+        if (data.readOnly()) {
+            return readOnly(source);
+        }
+        SurveyServer.sendStatus(player, data, field, send);
+        return 1;
     }
 
     private static int configureRange(CommandSourceStack source, int range) {

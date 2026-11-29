@@ -2,7 +2,7 @@
 
 *The world has rules. Teach it new ones.*
 
-AFTERLAW is a Minecraft Java Edition 1.21.1 mod by GWSheridan. Its first development milestone introduces the Plumb Gauge and a gravity field survey.
+AFTERLAW is a Minecraft Java Edition 1.21.1 mod by GWSheridan. Use the Plumb Gauge to measure gravity and run the first Foundation field experiment.
 
 ## First experiment
 
@@ -10,14 +10,18 @@ Craft a Plumb Gauge from two copper ingots, one iron ingot, one amethyst shard a
 
 The gauge shows each drop's distance and flight time above the hotbar. Use `/afterlaw survey` to review your recorded samples in the action bar. Completing both bands unlocks The Observer and shows an advancement toast. The server stores each player's readings in the world save.
 
+For a field experiment, stand on an amethyst block next to an open ledge. Place a redstone block against one face of the amethyst, leaving the drop path clear. The resulting field slows a test weight released from that platform. Repeat from the same height with an iron block directly under the amethyst to compare the grounded drop. The platform is sampled at release.
+
+Use `/afterlaw survey field` to review field readings. Complete The Observer and measure a field drop of at least four blocks to earn Field Calibration. Field readings are stored separately from the two baseline readings.
+
 Server operators can view limits with `/afterlaw settings`. The default range is 24 blocks and the default limit is 32 active probes. Use `/afterlaw settings range <blocks>` or `/afterlaw settings probes <count>` to adjust the limits for the current world.
 
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
 
-Each loader's development JAR is in its own `build/libs` directory. Install one matching JAR on both the client and dedicated server. This milestone was built against NeoForge 21.1.268, Forge 52.1.21, and Fabric Loader 0.20.1 with Fabric API 0.116.18+1.21.1.
+Each loader's development JAR is in its own `build/libs` directory. Install the same AFTERLAW version on the client and dedicated server. This milestone was built against NeoForge 21.1.268, Forge 52.1.21, and Fabric Loader 0.20.1 with Fabric API 0.116.18+1.21.1.
 
-The loader-independent Developer API lives in `api`. It includes a namespaced discipline registry and builds binary, source and Javadoc JARs. Extension mods can call `AfterlawApi.registerDiscipline` from common initialization on both physical sides. AFTERLAW closes registration when the first server starts. At this stage a discipline registration supplies display metadata.
+The loader-independent Developer API lives in `api` and builds binary, source and Javadoc JARs. Extension mods can register disciplines and declarative Plumb Gauge rules from common initialization on both physical sides. AFTERLAW closes registration when the first server starts. The Wiki documents rule bounds and the block tags that data packs can customise. [Developer API](https://github.com/GWSheridan/Afterlaw-1.21.1/wiki#developer-api)
 
 AFTERLAW is licensed under the MIT License.
