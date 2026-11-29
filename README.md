@@ -8,7 +8,7 @@ AFTERLAW is a Minecraft Java Edition 1.21.1 mod by GWSheridan. Its first develop
 
 Craft a Plumb Gauge from two copper ingots, one iron ingot, one amethyst shard and one stick. Collect amethyst to unlock the recipe in the recipe book. Face an open ledge, then use the gauge to release a test weight ahead of you. Record a drop from 4 to under 8 blocks and another from 8 blocks up to the world's survey range. Both drops need a dry landing.
 
-The gauge reports each drop's distance and flight time in chat. Use `/afterlaw survey` to review your recorded samples. Completing both bands unlocks The Observer in the advancements screen. The server stores each player's readings in the world save.
+The gauge shows each drop's distance and flight time above the hotbar. Use `/afterlaw survey` to review your recorded samples in the action bar. Completing both bands unlocks The Observer and shows an advancement toast. The server stores each player's readings in the world save.
 
 Server operators can view limits with `/afterlaw settings`. The default range is 24 blocks and the default limit is 32 active probes. Use `/afterlaw settings range <blocks>` or `/afterlaw settings probes <count>` to adjust the limits for the current world.
 

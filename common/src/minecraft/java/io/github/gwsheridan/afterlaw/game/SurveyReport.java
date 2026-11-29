@@ -39,12 +39,13 @@ public record SurveyReport(int distance, int ticks, int nearTicks, int farTicks,
     }
 
     public void display(Player player) {
-        if (ticks > 0) {
-            player.displayClientMessage(Component.translatable("message.afterlaw.survey.impact",
-                String.format(Locale.ROOT, "%.2f", distance / 1000.0), ticks), false);
-        }
-        player.displayClientMessage(Component.translatable("message.afterlaw.survey.progress",
-            sample(nearTicks), range, sample(farTicks)), false);
+        Component shortDrop = sample(nearTicks);
+        Component longDrop = sample(farTicks);
+        Component message = ticks > 0
+            ? Component.translatable("message.afterlaw.survey.impact",
+                String.format(Locale.ROOT, "%.2f", distance / 1000.0), ticks, shortDrop, longDrop)
+            : Component.translatable("message.afterlaw.survey.progress", shortDrop, longDrop, range);
+        player.displayClientMessage(message, true);
     }
 
     private static Component sample(int ticks) {

@@ -59,15 +59,25 @@ public final class SurveyCommands {
             return readOnly(source);
         }
         SurveySettings settings = data.settings();
-        source.sendSuccess(() -> Component.translatableWithFallback("message.afterlaw.settings",
+        Component message = Component.translatableWithFallback("message.afterlaw.settings",
             "Survey range %s blocks, up to %s simultaneous test weights.",
-            settings.maximumBlocks(), settings.concurrentProbes()), false);
+            settings.maximumBlocks(), settings.concurrentProbes());
+        if (source.getEntity() instanceof ServerPlayer player) {
+            player.displayClientMessage(message, true);
+        } else {
+            source.sendSuccess(() -> message, false);
+        }
         return 1;
     }
 
     private static int readOnly(CommandSourceStack source) {
-        source.sendFailure(Component.translatableWithFallback("message.afterlaw.survey.read_only",
-            "AFTERLAW survey data could not be read. Check the server log."));
+        Component message = Component.translatableWithFallback("message.afterlaw.survey.read_only",
+            "AFTERLAW survey data could not be read. Check the server log.");
+        if (source.getEntity() instanceof ServerPlayer player) {
+            player.displayClientMessage(message, true);
+        } else {
+            source.sendFailure(message);
+        }
         return 0;
     }
 }

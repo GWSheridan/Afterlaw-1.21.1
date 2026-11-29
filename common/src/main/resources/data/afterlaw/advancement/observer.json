@@ -5,7 +5,7 @@
     "title": {"translate": "advancement.afterlaw.observer.title"},
     "description": {"translate": "advancement.afterlaw.observer.description"},
     "frame": "goal",
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "show_toast": true
   },
   "criteria": {
