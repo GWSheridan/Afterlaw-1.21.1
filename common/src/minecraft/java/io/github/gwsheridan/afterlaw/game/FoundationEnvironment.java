@@ -60,12 +60,12 @@ final class FoundationEnvironment {
         return conditions;
     }
 
-    private static boolean matches(Level level, BlockPos position, TagKey<Block> material) {
+    static boolean matches(Level level, BlockPos position, TagKey<Block> material) {
         var chunk = loadedChunk(level, position);
         return chunk != null && chunk.getBlockState(position).is(material);
     }
 
-    private static LevelChunk loadedChunk(Level level, BlockPos position) {
+    static LevelChunk loadedChunk(Level level, BlockPos position) {
         int x = SectionPos.blockToSectionCoord(position.getX());
         int z = SectionPos.blockToSectionCoord(position.getZ());
         if (level instanceof ServerLevel serverLevel) {
@@ -74,7 +74,7 @@ final class FoundationEnvironment {
         return level.getChunkSource().getChunk(x, z, false);
     }
 
-    private static TagKey<Block> blockTag(String path) {
+    static TagKey<Block> blockTag(String path) {
         return TagKey.create(Registries.BLOCK, Afterlaw.id(path));
     }
 }

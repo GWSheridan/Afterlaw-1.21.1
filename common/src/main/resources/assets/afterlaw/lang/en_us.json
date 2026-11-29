@@ -1,5 +1,6 @@
 {
   "discipline.afterlaw.gravity": "Gravity",
+  "discipline.afterlaw.time": "Time",
   "item.afterlaw.plumb_gauge": "Plumb Gauge",
   "item.afterlaw.plumb_gauge.hint": "Face a ledge and use to release a test weight.",
   "item.afterlaw.plumb_gauge.bands": "Compare a drop of 4 to under 8 blocks with one of 8 blocks or more.",

@@ -22,6 +22,12 @@ Gravity columns use the built-in amethyst rule and the same material tags as the
 
 Server operators can view limits with `/afterlaw settings`. The default range is 24 blocks and the default limit is 32 active probes. Use `/afterlaw settings range <blocks>` or `/afterlaw settings probes <count>` to adjust the limits for the current world.
 
+## Time fields
+
+Place a furnace, blast furnace, smoker or brewing stand directly on a waxed cut copper block. Put a redstone block against a horizontal face of the copper to double the machine's processing rate, or use a lapis block to halve it. Extra emitters of the same kind have no added effect. If both kinds touch the plate, the machine runs at its usual rate.
+
+Swap or remove an emitter while a recipe is running to change its pace. The machine retains its progress and follows its usual fuel and recipe rules. Each field affects the machine directly above its plate. The server's tick rate stays the same.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
