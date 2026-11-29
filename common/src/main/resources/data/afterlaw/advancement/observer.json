@@ -1,0 +1,14 @@
+{
+  "parent": "afterlaw:first_measurement",
+  "display": {
+    "icon": {"id": "afterlaw:plumb_gauge"},
+    "title": {"translate": "advancement.afterlaw.observer.title"},
+    "description": {"translate": "advancement.afterlaw.observer.description"},
+    "frame": "goal",
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {"trigger": "minecraft:impossible"}
+  }
+}

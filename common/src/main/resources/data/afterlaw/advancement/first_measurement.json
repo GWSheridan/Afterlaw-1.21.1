@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": {"id": "afterlaw:plumb_gauge"},
+    "title": {"translate": "advancement.afterlaw.first_measurement.title"},
+    "description": {"translate": "advancement.afterlaw.first_measurement.description"},
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {"trigger": "minecraft:impossible"}
+  }
+}

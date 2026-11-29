@@ -1,0 +1,23 @@
+{
+  "discipline.afterlaw.gravity": "Gravity",
+  "item.afterlaw.plumb_gauge": "Plumb Gauge",
+  "item.afterlaw.plumb_gauge.hint": "Face a ledge and use to release a test weight.",
+  "item.afterlaw.plumb_gauge.bands": "Compare a drop of 4 to under 8 blocks with one of 8 blocks or more.",
+  "advancement.afterlaw.first_measurement.title": "Field Notes",
+  "advancement.afterlaw.first_measurement.description": "Record a test weight's flight time in either survey band.",
+  "advancement.afterlaw.observer.title": "The Observer",
+  "advancement.afterlaw.observer.description": "Compare short and long test-weight drops with the Plumb Gauge.",
+  "message.afterlaw.survey.released": "Test weight released",
+  "message.afterlaw.survey.active": "Your test weight is still falling.",
+  "message.afterlaw.survey.busy": "The server has reached its active test weight limit.",
+  "message.afterlaw.survey.obstructed": "The release path is blocked. Face an open ledge.",
+  "message.afterlaw.survey.no_impact": "No impact within the survey range.",
+  "message.afterlaw.survey.wet": "The test weight hit liquid. Use a dry landing.",
+  "message.afterlaw.survey.unloaded": "The survey ended when the test area unloaded.",
+  "message.afterlaw.survey.read_only": "AFTERLAW survey data could not be read. Check the server log.",
+  "message.afterlaw.survey.impact": "Test weight fell %s blocks in %s ticks.",
+  "message.afterlaw.survey.progress": "Gravity survey • 4 to under 8 blocks [%s] • 8 to %s blocks [%s]",
+  "message.afterlaw.survey.unmeasured": "unmeasured",
+  "message.afterlaw.survey.ticks": "%s ticks",
+  "message.afterlaw.settings": "Survey range %s blocks, up to %s simultaneous test weights."
+}

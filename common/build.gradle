@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    api project(':api')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+
+tasks.named('test') { useJUnitPlatform() }
+
+def modResources = layout.projectDirectory.dir('src/main/resources')
+tasks.register('validateResources') {
+    inputs.dir(modResources)
+    doLast {
+        fileTree(modResources).matching {
+            include '**/*.json', '**/*.mcmeta'
+        }.visit { entry ->
+            if (entry.directory) {
+                return
+            }
+            def resource = entry.relativePath.pathString
+            if (!(resource ==~ '[a-z0-9_./-]+')) {
+                throw new GradleException("Invalid resource path ${resource}")
+            }
+            def json = new groovy.json.JsonSlurper().parse(entry.file, 'UTF-8')
+            if (resource.contains('/models/')) {
+                def refs = json.textures?.values() ?: []
+                refs.findAll { it.startsWith('afterlaw:') }.each { texture ->
+                    def path = "assets/afterlaw/textures/${texture.substring('afterlaw:'.length())}.png"
+                    File image = modResources.file(path).asFile
+                    if (!image.isFile() || javax.imageio.ImageIO.read(image) == null) {
+                        throw new GradleException("${resource} references missing or invalid ${path}")
+                    }
+                }
+                if (json.parent?.startsWith('afterlaw:')) {
+                    def parent = json.parent.substring('afterlaw:'.length())
+                    if (!modResources.file("assets/afterlaw/models/${parent}.json").asFile.isFile()) {
+                        throw new GradleException("${resource} references missing model ${json.parent}")
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.named('check') { dependsOn 'validateResources' }

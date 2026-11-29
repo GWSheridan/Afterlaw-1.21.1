@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "afterlaw",
+  "version": "${version}",
+  "name": "AFTERLAW",
+  "description": "The world has rules. Teach it new ones.",
+  "authors": ["GWSheridan"],
+  "license": "MIT",
+  "contact": {
+    "sources": "https://github.com/GWSheridan/Afterlaw-1.21.1",
+    "issues": "https://github.com/GWSheridan/Afterlaw-1.21.1/issues"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.gwsheridan.afterlaw.fabric.AfterlawFabric"],
+    "client": ["io.github.gwsheridan.afterlaw.fabric.AfterlawFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabricLoader}",
+    "minecraft": "${minecraft}",
+    "java": ">=21",
+    "fabric-api": ">=${fabricApi}"
+  }
+}

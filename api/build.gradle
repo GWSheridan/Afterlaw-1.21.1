@@ -1,0 +1,24 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+version = rootProject.api_version
+base.archivesName = 'afterlaw-api'
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.withType(Jar).configureEach {
+    from rootProject.file('LICENSE')
+}
+
+publishing {
+    publications {
+        developerApi(MavenPublication) {
+            artifactId = 'afterlaw-api'
+            from components.java
+        }
+    }
+}

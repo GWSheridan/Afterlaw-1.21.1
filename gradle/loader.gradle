@@ -1,0 +1,23 @@
+// Compile the Minecraft-facing sources in each loader's mapped environment.
+sourceSets.main {
+    java.srcDir rootProject.file('api/src/main/java')
+    java.srcDir rootProject.file('common/src/main/java')
+    java.srcDir rootProject.file('common/src/minecraft/java')
+    resources.srcDir rootProject.file('common/src/main/resources')
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+        version: project.version, minecraft: minecraft_version, neo: neo_version,
+        forge: forge_version, fabricLoader: fabric_loader_version, fabricApi: fabric_api_version
+    ]
+    inputs.properties(metadata)
+    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'fabric.mod.json']) {
+        expand(metadata)
+    }
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = "afterlaw-${minecraft_version}-${project.name}-${project.version}.jar"
+    from rootProject.file('LICENSE')
+}

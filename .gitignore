@@ -1,0 +1,17 @@
+.gradle/
+**/build/
+.local/
+.idea/
+.vscode/
+*.iml
+**/run/
+**/runs/
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+AGENTS.md
+.agents/
+.codex/
+.aws/
+.env
+.env.*
