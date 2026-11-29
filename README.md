@@ -34,6 +34,18 @@ Light a campfire on top of a magma block to thaw a nearby powder snow cauldron i
 
 Put the cauldron beside the campfire at the same height for direct transfer. To move the effect farther, bridge the gap with up to four solid copper or cut copper blocks in a straight line. Air and other materials break the connection. Heating and cooling cancel where they reach the same cauldron, and a conversion preserves its fill level.
 
+## Matter press
+
+Aim a dropper straight down at a smithing table directly below it. Load the ingredients into the dropper and pulse it with redstone. A successful pulse leaves one result in the dropper inventory.
+
+| Inputs | Result |
+| --- | --- |
+| 1 sand and 4 clay balls | 1 terracotta |
+| 9 cobblestone | 1 compressed cobblestone |
+| 1 stone bricks block and 1 iron ingot | 1 reinforced stone bricks block |
+
+The press tries the recipes in table order and keeps its contents when a result cannot fit. Use a crafting grid to unpack compressed cobblestone into nine cobblestone. Reinforced stone bricks take longer to mine and resist stronger explosions than ordinary stone bricks. Mine both new blocks with a pickaxe to collect them.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

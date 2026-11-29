@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.neoforge;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
@@ -23,11 +24,20 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @Mod(Afterlaw.ID)
 public final class AfterlawNeoForge {
     public AfterlawNeoForge(IEventBus modBus) {
-        modBus.addListener((RegisterEvent event) -> event.register(Registries.ITEM,
-            Afterlaw.PLUMB_GAUGE, () -> new PlumbGauge(PacketDistributor::sendToPlayer)));
+        modBus.addListener((RegisterEvent event) -> {
+            event.register(Registries.ITEM, Afterlaw.PLUMB_GAUGE, () -> new PlumbGauge(PacketDistributor::sendToPlayer));
+            for (MatterBlock material : MatterBlock.values()) {
+                event.register(Registries.BLOCK, material.id(), material::createBlock);
+                event.register(Registries.ITEM, material.id(), material::createItem);
+            }
+        });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 event.accept(BuiltInRegistries.ITEM.get(Afterlaw.PLUMB_GAUGE));
+            } else if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
+                for (MatterBlock material : MatterBlock.values()) {
+                    event.accept(material.item());
+                }
             }
         });
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar(Integer.toString(Afterlaw.PROTOCOL))

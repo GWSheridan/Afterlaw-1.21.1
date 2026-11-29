@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.fabric;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
@@ -26,6 +27,15 @@ public final class AfterlawFabric implements ModInitializer {
             new PlumbGauge(AfterlawFabric::sendReport));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
             .register(group -> group.accept(gauge));
+        for (MatterBlock material : MatterBlock.values()) {
+            Registry.register(BuiltInRegistries.BLOCK, material.id(), material.createBlock());
+            Registry.register(BuiltInRegistries.ITEM, material.id(), material.createItem());
+        }
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(group -> {
+            for (MatterBlock material : MatterBlock.values()) {
+                group.accept(material.item());
+            }
+        });
         CommandRegistrationCallback.EVENT.register((commands, registries, environment) ->
             SurveyCommands.register(commands, AfterlawFabric::sendReport));
         ServerLifecycleEvents.SERVER_STARTED.register(SurveyServer::start);

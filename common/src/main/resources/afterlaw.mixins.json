@@ -8,7 +8,9 @@
     "ItemEntityGravityMixin",
     "FurnaceTimeMixin",
     "BrewingStandTimeMixin",
-    "CampfireThermalMixin"
+    "CampfireThermalMixin",
+    "DispenserInventoryAccess",
+    "DropperMatterMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }

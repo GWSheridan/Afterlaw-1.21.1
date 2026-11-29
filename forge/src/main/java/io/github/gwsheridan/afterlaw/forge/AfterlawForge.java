@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.forge;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
@@ -32,11 +33,20 @@ public final class AfterlawForge {
 
     public AfterlawForge(FMLJavaModLoadingContext loading) {
         var modBus = loading.getModEventBus();
-        modBus.addListener((RegisterEvent event) -> event.register(Registries.ITEM,
-            Afterlaw.PLUMB_GAUGE, () -> new PlumbGauge(AfterlawForge::send)));
+        modBus.addListener((RegisterEvent event) -> {
+            event.register(Registries.ITEM, Afterlaw.PLUMB_GAUGE, () -> new PlumbGauge(AfterlawForge::send));
+            for (MatterBlock material : MatterBlock.values()) {
+                event.register(Registries.BLOCK, material.id(), material::createBlock);
+                event.register(Registries.ITEM, material.id(), material::createItem);
+            }
+        });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 event.accept(BuiltInRegistries.ITEM.get(Afterlaw.PLUMB_GAUGE));
+            } else if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
+                for (MatterBlock material : MatterBlock.values()) {
+                    event.accept(material.item());
+                }
             }
         });
         NETWORK.messageBuilder(SurveyReport.class, NetworkDirection.PLAY_TO_CLIENT)
