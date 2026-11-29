@@ -28,6 +28,12 @@ Place a furnace, blast furnace, smoker or brewing stand directly on a waxed cut 
 
 Swap or remove an emitter while a recipe is running to change its pace. The machine retains its progress and follows its usual fuel and recipe rules. Each field affects the machine directly above its plate. The server's tick rate stays the same.
 
+## Thermodynamics
+
+Light a campfire on top of a magma block to thaw a nearby powder snow cauldron into water. Place an extinguished, dry campfire on packed ice to turn a water cauldron into powder snow. Use a shovel to extinguish the campfire without waterlogging it. Either kind of campfire works in both setups.
+
+Put the cauldron beside the campfire at the same height for direct transfer. To move the effect farther, bridge the gap with up to four solid copper or cut copper blocks in a straight line. Air and other materials break the connection. Heating and cooling cancel where they reach the same cauldron, and a conversion preserves its fill level.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

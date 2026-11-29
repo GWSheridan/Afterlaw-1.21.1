@@ -67,6 +67,7 @@ class GravitySurveyTest {
         var addon = new Discipline(Identifier.parse("example:tides"), "discipline.example.tides", 0x1188ff);
         assertTrue(AfterlawApi.discipline(AfterlawApi.GRAVITY).isPresent());
         assertTrue(AfterlawApi.discipline(AfterlawApi.TIME).isPresent());
+        assertTrue(AfterlawApi.discipline(AfterlawApi.THERMODYNAMICS).isPresent());
         assertThrows(IllegalArgumentException.class, () -> Identifier.parse("missing_namespace"));
         assertThrows(IllegalArgumentException.class, () -> Identifier.parse("Example:tides"));
         assertThrows(IllegalArgumentException.class, () ->

@@ -14,11 +14,13 @@ import java.util.TreeMap;
  */
 public final class AfterlawApi {
     /** Semantic version of the Developer API. */
-    public static final String VERSION = "0.3.0";
+    public static final String VERSION = "0.4.0";
     /** Identifier for the built-in Gravity discipline. */
     public static final Identifier GRAVITY = Identifier.parse("afterlaw:gravity");
     /** Identifier for the built-in Time discipline. */
     public static final Identifier TIME = Identifier.parse("afterlaw:time");
+    /** Identifier for the built-in Thermodynamics discipline. */
+    public static final Identifier THERMODYNAMICS = Identifier.parse("afterlaw:thermodynamics");
     /** Maximum number of probe rules evaluated per release, including built-in rules. */
     public static final int MAX_PROBE_LAWS = 32;
 
@@ -29,6 +31,7 @@ public final class AfterlawApi {
     static {
         DISCIPLINES.put(GRAVITY, new Discipline(GRAVITY, "discipline.afterlaw.gravity", 0x9565ec));
         DISCIPLINES.put(TIME, new Discipline(TIME, "discipline.afterlaw.time", 0x61cee8));
+        DISCIPLINES.put(THERMODYNAMICS, new Discipline(THERMODYNAMICS, "discipline.afterlaw.thermodynamics", 0xf07832));
         var amethyst = new ProbeLaw(Identifier.parse("afterlaw:amethyst_field"), GRAVITY,
             Set.of(ProbeCondition.COUPLED, ProbeCondition.POWERED), Set.of(ProbeCondition.GROUNDED), -20);
         PROBE_LAWS.put(amethyst.id(), amethyst);

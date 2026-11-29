@@ -3,6 +3,12 @@
   "minVersion": "0.8",
   "package": "io.github.gwsheridan.afterlaw.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LivingEntityGravityMixin", "ItemEntityGravityMixin", "FurnaceTimeMixin", "BrewingStandTimeMixin"],
+  "mixins": [
+    "LivingEntityGravityMixin",
+    "ItemEntityGravityMixin",
+    "FurnaceTimeMixin",
+    "BrewingStandTimeMixin",
+    "CampfireThermalMixin"
+  ],
   "injectors": {"defaultRequire": 1}
 }
