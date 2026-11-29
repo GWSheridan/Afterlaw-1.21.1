@@ -11,6 +11,9 @@ displayURL="https://github.com/GWSheridan/Afterlaw-1.21.1"
 authors="GWSheridan"
 description="The world has rules. Teach it new ones."
 
+[[mixins]]
+config="afterlaw.mixins.json"
+
 [[dependencies.afterlaw]]
 modId="neoforge"
 type="required"

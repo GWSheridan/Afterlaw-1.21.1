@@ -14,6 +14,12 @@ For a field experiment, stand on an amethyst block next to an open ledge. Place 
 
 Use `/afterlaw survey field` to review field readings. Complete The Observer and measure a field drop of at least four blocks to earn Field Calibration. Field readings are stored separately from the two baseline readings.
 
+## Gravity columns
+
+The powered amethyst field also halves gravity for players, mobs using normal gravity and dropped items. It fills the clear air in the same block column, up to eight blocks above the platform. Jump from the powered block or compare falling items over powered and grounded platforms. A block in the column cuts off the field above it, and removing the emitter or adding an iron block beneath the platform disperses the field.
+
+Gravity columns use the built-in amethyst rule and the same material tags as the field survey. Player gravity is synced by the server and returns to normal when leaving the column.
+
 Server operators can view limits with `/afterlaw settings`. The default range is 24 blocks and the default limit is 32 active probes. Use `/afterlaw settings range <blocks>` or `/afterlaw settings probes <count>` to adjust the limits for the current world.
 
 ## Development builds

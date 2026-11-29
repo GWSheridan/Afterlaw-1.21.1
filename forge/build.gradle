@@ -14,7 +14,10 @@ sourceSets.main.runtimeClasspath = configurations.runtimeClasspath + files(runMo
 minecraft {
     mappings channel: 'official', version: minecraft_version
     runs {
-        configureEach { workingDir = layout.projectDirectory.dir('runs/' + name) }
+        configureEach {
+            workingDir = layout.projectDirectory.dir('runs/' + name)
+            args '--mixin.config=afterlaw.mixins.json'
+        }
         register('client')
         register('server') { args '--nogui' }
     }
@@ -29,4 +32,8 @@ repositories {
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.named('jar', Jar) {
+    manifest.attributes('MixinConfigs': 'afterlaw.mixins.json')
 }
