@@ -10,7 +10,7 @@
     "BrewingStandTimeMixin",
     "CampfireThermalMixin",
     "DispenserInventoryAccess",
-    "DropperMatterMixin",
+    "DropperPressMixin",
     "BeehiveLifeMixin",
     "CompassSpaceMixin"
   ],

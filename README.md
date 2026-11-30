@@ -64,6 +64,12 @@ Place two lodestones on crying obsidian within 32 blocks of each other in the sa
 
 The link lands you on the destination lodestone and spends one pearl in survival. Keep two air blocks above the destination and leave room for the player to stand. Both anchors must be loaded. Ender pearls recover for 40 game ticks after a trip, and the action bar shows the travel result.
 
+## Gravel assay
+
+Place a downward-facing dropper directly on a calcite block. Load gravel and redstone dust, then pulse the dropper with redstone. A successful pulse consumes one of each input and leaves one result in the inventory. Flint has a 25% chance, and the other result is sand.
+
+Place an amethyst block against a horizontal side of the calcite to raise the flint chance to 50%. Multiple amethyst blocks give the same 50% chance. The dropper needs room for either result after the inputs are removed. An incomplete or blocked press keeps its inventory.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
