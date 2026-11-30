@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "afterlaw:block/energy_cell",
+    "down": "afterlaw:block/energy_cell",
+    "up": "afterlaw:block/energy_cell",
+    "north": "afterlaw:block/energy_cell_output",
+    "south": "afterlaw:block/energy_cell",
+    "west": "afterlaw:block/energy_cell",
+    "east": "afterlaw:block/energy_cell"
+  }
+}

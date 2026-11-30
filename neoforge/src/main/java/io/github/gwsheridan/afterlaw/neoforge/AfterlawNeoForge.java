@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.neoforge;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
@@ -26,6 +27,9 @@ public final class AfterlawNeoForge {
     public AfterlawNeoForge(IEventBus modBus) {
         modBus.addListener((RegisterEvent event) -> {
             event.register(Registries.ITEM, Afterlaw.PLUMB_GAUGE, () -> new PlumbGauge(PacketDistributor::sendToPlayer));
+            event.register(Registries.BLOCK, EnergyCellBlock.ID, EnergyCellBlock::createBlock);
+            event.register(Registries.ITEM, EnergyCellBlock.ID, EnergyCellBlock::createItem);
+            event.register(Registries.BLOCK_ENTITY_TYPE, EnergyCellBlock.ID, EnergyCellBlock::createType);
             for (MatterBlock material : MatterBlock.values()) {
                 event.register(Registries.BLOCK, material.id(), material::createBlock);
                 event.register(Registries.ITEM, material.id(), material::createItem);
@@ -34,6 +38,8 @@ public final class AfterlawNeoForge {
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 event.accept(BuiltInRegistries.ITEM.get(Afterlaw.PLUMB_GAUGE));
+            } else if (event.getTabKey().equals(CreativeModeTabs.REDSTONE_BLOCKS)) {
+                event.accept(BuiltInRegistries.ITEM.get(EnergyCellBlock.ID));
             } else if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
                 for (MatterBlock material : MatterBlock.values()) {
                     event.accept(material.item());

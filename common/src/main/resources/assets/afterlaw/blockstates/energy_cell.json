@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "afterlaw:block/energy_cell"},
+    "facing=east": {"model": "afterlaw:block/energy_cell", "y": 90},
+    "facing=south": {"model": "afterlaw:block/energy_cell", "y": 180},
+    "facing=west": {"model": "afterlaw:block/energy_cell", "y": 270}
+  }
+}

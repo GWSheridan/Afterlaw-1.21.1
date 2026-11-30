@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["CRC", "RAR", "CRC"],
+  "key": {
+    "C": {"item": "minecraft:copper_ingot"},
+    "R": {"item": "minecraft:redstone"},
+    "A": {"item": "minecraft:amethyst_shard"}
+  },
+  "result": {"id": "afterlaw:energy_cell"}
+}

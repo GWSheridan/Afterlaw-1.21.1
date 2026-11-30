@@ -46,6 +46,12 @@ Aim a dropper straight down at a smithing table directly below it. Load the ingr
 
 The press tries the recipes in table order and keeps its contents when a result cannot fit. Use a crafting grid to unpack compressed cobblestone into nine cobblestone. Reinforced stone bricks take longer to mine and resist stronger explosions than ordinary stone bricks. Mine both new blocks with a pickaxe to collect them.
 
+## Local energy
+
+Craft an Energy Cell with four copper ingots in the corners, four redstone dust along the edges, and an amethyst shard in the centre. Sneak and place a normal daylight detector directly on top of a cell under open sky. Every 20 game ticks, the detector adds its current signal strength in charge. Each cell stores up to 256 charge.
+
+The gold output face points the way you were looking when you placed the cell. Aim it at another cell facing the same direction, either next to it or across up to four waxed copper or waxed cut copper blocks in a straight line. A link moves up to eight charge per pulse. Right-click for an action-bar reading, or compare the cell's fill level with a redstone comparator.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:block",
+  "pools": [{
+    "rolls": 1,
+    "entries": [{"type": "minecraft:item", "name": "afterlaw:energy_cell"}],
+    "conditions": [{"condition": "minecraft:survives_explosion"}]
+  }],
+  "random_sequence": "afterlaw:blocks/energy_cell"
+}
