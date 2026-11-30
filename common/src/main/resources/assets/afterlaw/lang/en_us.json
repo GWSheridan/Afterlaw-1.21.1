@@ -4,6 +4,7 @@
   "discipline.afterlaw.thermodynamics": "Thermodynamics",
   "discipline.afterlaw.matter": "Matter",
   "discipline.afterlaw.energy": "Energy",
+  "discipline.afterlaw.life": "Life",
   "block.afterlaw.energy_cell": "Energy Cell",
   "message.afterlaw.energy_cell.charge": "Energy Cell · %s / %s charge",
   "block.afterlaw.compressed_cobblestone": "Compressed Cobblestone",

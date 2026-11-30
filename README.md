@@ -52,6 +52,12 @@ Craft an Energy Cell with four copper ingots in the corners, four redstone dust 
 
 The gold output face points the way you were looking when you placed the cell. Aim it at another cell facing the same direction, either next to it or across up to four waxed copper or waxed cut copper blocks in a straight line. A link moves up to eight charge per pulse. Right-click for an action-bar reading, or compare the cell's fill level with a redstone comparator.
 
+## Life fields
+
+Put a beehive or bee nest directly on a moss block. Bees supply honey as usual. Every 40 game ticks, the hive can spend one honey level to tend one target. It first reduces freezing on nearby livestock, then heals injured livestock, then advances one crop by one growth stage. The crop must be beside the hive at the same height, with sufficient light and moist farmland below it.
+
+Wheat, carrots, potatoes and beetroot work with the field. Keep livestock within three blocks of the hive's centre. A hive keeps its honey until it finds a target it can help.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

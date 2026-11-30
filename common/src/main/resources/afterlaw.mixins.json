@@ -10,7 +10,8 @@
     "BrewingStandTimeMixin",
     "CampfireThermalMixin",
     "DispenserInventoryAccess",
-    "DropperMatterMixin"
+    "DropperMatterMixin",
+    "BeehiveLifeMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }
