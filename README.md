@@ -58,6 +58,12 @@ Put a beehive or bee nest directly on a moss block. Bees supply honey as usual. 
 
 Wheat, carrots, potatoes and beetroot work with the field. Keep livestock within three blocks of the hive's centre. A hive keeps its honey until it finds a target it can help.
 
+## Space links
+
+Place two lodestones on crying obsidian within 32 blocks of each other in the same dimension. Right-click the destination with a compass to bind it. At the departure lodestone, hold the bound compass in your main hand and an ender pearl in your off hand, then sneak and right-click.
+
+The link lands you on the destination lodestone and spends one pearl in survival. Keep two air blocks above the destination and leave room for the player to stand. Both anchors must be loaded. Ender pearls recover for 40 game ticks after a trip, and the action bar shows the travel result.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

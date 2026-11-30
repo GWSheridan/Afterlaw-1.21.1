@@ -11,7 +11,8 @@
     "CampfireThermalMixin",
     "DispenserInventoryAccess",
     "DropperMatterMixin",
-    "BeehiveLifeMixin"
+    "BeehiveLifeMixin",
+    "CompassSpaceMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }
