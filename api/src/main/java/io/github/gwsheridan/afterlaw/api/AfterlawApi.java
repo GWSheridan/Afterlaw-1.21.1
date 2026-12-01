@@ -14,7 +14,7 @@ import java.util.TreeMap;
  */
 public final class AfterlawApi {
     /** Semantic version of the Developer API. */
-    public static final String VERSION = "0.9.0";
+    public static final String VERSION = "0.10.0";
     /** Identifier for the built-in Gravity discipline. */
     public static final Identifier GRAVITY = Identifier.parse("afterlaw:gravity");
     /** Identifier for the built-in Time discipline. */
@@ -31,6 +31,8 @@ public final class AfterlawApi {
     public static final Identifier SPACE = Identifier.parse("afterlaw:space");
     /** Identifier for the built-in Probability discipline. */
     public static final Identifier PROBABILITY = Identifier.parse("afterlaw:probability");
+    /** Identifier for the built-in Resonance discipline. */
+    public static final Identifier RESONANCE = Identifier.parse("afterlaw:resonance");
     /** Maximum number of probe rules evaluated per release, including built-in rules. */
     public static final int MAX_PROBE_LAWS = 32;
 
@@ -47,6 +49,7 @@ public final class AfterlawApi {
         DISCIPLINES.put(LIFE, new Discipline(LIFE, "discipline.afterlaw.life", 0x35c27c));
         DISCIPLINES.put(SPACE, new Discipline(SPACE, "discipline.afterlaw.space", 0x597dff));
         DISCIPLINES.put(PROBABILITY, new Discipline(PROBABILITY, "discipline.afterlaw.probability", 0xd958d2));
+        DISCIPLINES.put(RESONANCE, new Discipline(RESONANCE, "discipline.afterlaw.resonance", 0x38cdc5));
         var amethyst = new ProbeLaw(Identifier.parse("afterlaw:amethyst_field"), GRAVITY,
             Set.of(ProbeCondition.COUPLED, ProbeCondition.POWERED), Set.of(ProbeCondition.GROUNDED), -20);
         PROBE_LAWS.put(amethyst.id(), amethyst);

@@ -12,7 +12,8 @@
     "DispenserInventoryAccess",
     "DropperPressMixin",
     "BeehiveLifeMixin",
-    "CompassSpaceMixin"
+    "CompassSpaceMixin",
+    "SculkResonanceMixin"
   ],
   "injectors": {"defaultRequire": 1}
 }

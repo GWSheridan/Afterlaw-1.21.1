@@ -70,6 +70,12 @@ Place a downward-facing dropper directly on a calcite block. Load gravel and red
 
 Place an amethyst block against a horizontal side of the calcite to raise the flint chance to 50%. Multiple amethyst blocks give the same 50% chance. The dropper needs room for either result after the inputs are removed. An incomplete or blocked press keeps its inventory.
 
+## Resonance links
+
+Place a note block on an amethyst block and a calibrated sculk sensor on a quartz block within 16 blocks. Play the note block by hand or with redstone. The first 15 pitches send channels 1 through 15. The remaining pitches repeat channels 1 through 10. A new note block starts at channel 1.
+
+Feed the sensor's marked input face with a redstone signal matching the channel, or leave that face unpowered to receive every channel. Connect a lamp or machine to its output. The receiver listens for the prepared note blocks, and wool blocks the transmission.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
