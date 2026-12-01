@@ -54,6 +54,22 @@ class GravitySurveyTest {
     }
 
     @Test
+    void researcherRequiresBothBandsInBothConditions() {
+        var shortDrop = ObserverProgress.EMPTY.observe(4_620, 16, false);
+        assertTrue(GravityResearch.FIELD_NOTES.completed(shortDrop));
+        assertFalse(GravityResearch.OBSERVER.completed(shortDrop));
+        var baseline = shortDrop.observe(10_620, 25, false);
+        assertTrue(GravityResearch.OBSERVER.completed(baseline));
+        assertFalse(GravityResearch.FIELD_CALIBRATION.completed(baseline));
+        var calibrated = baseline.observe(4_620, 24, true);
+        assertTrue(GravityResearch.FIELD_CALIBRATION.completed(calibrated));
+        assertFalse(GravityResearch.RESEARCHER.completed(calibrated));
+        assertTrue(GravityResearch.RESEARCHER.completed(calibrated.observe(10_620, 37, true)));
+        var fieldFirst = ObserverProgress.EMPTY.observe(4_620, 24, true).observe(10_620, 37, true);
+        assertFalse(GravityResearch.RESEARCHER.completed(fieldFirst));
+    }
+
+    @Test
     void settingsKeepBothSurveyBandsReachableAndLimitServerWork() {
         assertEquals(new SurveySettings(24, 32), SurveySettings.DEFAULT);
         assertThrows(IllegalArgumentException.class, () -> new SurveySettings(7, 32));

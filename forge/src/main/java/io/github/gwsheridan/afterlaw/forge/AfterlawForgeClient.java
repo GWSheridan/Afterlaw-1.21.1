@@ -1,5 +1,7 @@
 package io.github.gwsheridan.afterlaw.forge;
 
+import io.github.gwsheridan.afterlaw.client.FoundationAtlasScreen;
+import io.github.gwsheridan.afterlaw.game.AtlasReport;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
 import net.minecraft.client.Minecraft;
 
@@ -11,5 +13,9 @@ final class AfterlawForgeClient {
         if (player != null) {
             report.display(player);
         }
+    }
+
+    static void receive(AtlasReport report) {
+        FoundationAtlasScreen.open(report);
     }
 }

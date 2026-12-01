@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.forge;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.AtlasReport;
 import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PhotometerBlock;
@@ -67,15 +68,27 @@ public final class AfterlawForge {
                 }
             })
             .add();
+        NETWORK.messageBuilder(AtlasReport.class, NetworkDirection.PLAY_TO_CLIENT)
+            .codec(AtlasReport.CODEC)
+            .consumerMainThread((report, context) -> {
+                if (FMLEnvironment.dist == Dist.CLIENT) {
+                    AfterlawForgeClient.receive(report);
+                }
+            })
+            .add();
         var gameBus = MinecraftForge.EVENT_BUS;
         gameBus.addListener((RegisterCommandsEvent event) ->
-            SurveyCommands.register(event.getDispatcher(), AfterlawForge::send));
+            SurveyCommands.register(event.getDispatcher(), AfterlawForge::send, AfterlawForge::sendAtlas));
         gameBus.addListener((ServerStartedEvent event) -> SurveyServer.start(event.getServer()));
         gameBus.addListener((ServerStoppedEvent event) -> SurveyServer.stop(event.getServer()));
         gameBus.addListener((TickEvent.ServerTickEvent.Post event) -> SurveyServer.tick(event.getServer()));
     }
 
     private static void send(ServerPlayer player, SurveyReport report) {
+        NETWORK.send(report, PacketDistributor.PLAYER.with(player));
+    }
+
+    private static void sendAtlas(ServerPlayer player, AtlasReport report) {
         NETWORK.send(report, PacketDistributor.PLAYER.with(player));
     }
 }

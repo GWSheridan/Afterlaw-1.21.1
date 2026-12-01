@@ -2,6 +2,7 @@ package io.github.gwsheridan.afterlaw.game;
 
 import io.github.gwsheridan.afterlaw.api.AfterlawApi;
 import io.github.gwsheridan.afterlaw.foundation.FreeFall;
+import io.github.gwsheridan.afterlaw.foundation.GravityResearch;
 import io.github.gwsheridan.afterlaw.foundation.ObserverProgress;
 import io.github.gwsheridan.afterlaw.foundation.ProbeLawEngine;
 import net.minecraft.advancements.AdvancementHolder;
@@ -105,15 +106,11 @@ public final class SurveyServer {
         send.accept(player, new SurveyReport(distance, ticks, progress.samples(field), data.settings().maximumBlocks(), field));
     }
 
-    private static void awardDiscoveries(ServerPlayer player, ObserverProgress progress) {
-        if (progress.baseline().recorded()) {
-            award(player, "first_measurement");
-        }
-        if (progress.baseline().complete()) {
-            award(player, "observer");
-        }
-        if (progress.calibrated()) {
-            award(player, "field_calibration");
+    static void awardDiscoveries(ServerPlayer player, ObserverProgress progress) {
+        for (GravityResearch research : GravityResearch.values()) {
+            if (research.completed(progress)) {
+                award(player, research.advancement());
+            }
         }
     }
 

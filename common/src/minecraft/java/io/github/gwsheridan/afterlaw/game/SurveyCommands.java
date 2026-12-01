@@ -15,10 +15,12 @@ public final class SurveyCommands {
     private SurveyCommands() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> commands,
-                                BiConsumer<ServerPlayer, SurveyReport> send) {
+                                BiConsumer<ServerPlayer, SurveyReport> send,
+                                BiConsumer<ServerPlayer, AtlasReport> sendAtlas) {
         commands.register(Commands.literal("afterlaw")
             .then(Commands.literal("survey").executes(context -> survey(context.getSource(), false, send))
                 .then(Commands.literal("field").executes(context -> survey(context.getSource(), true, send))))
+            .then(Commands.literal("atlas").executes(context -> atlas(context.getSource(), sendAtlas)))
             .then(Commands.literal("settings").requires(source -> source.hasPermission(2))
                 .executes(context -> show(context.getSource(), SurveyData.get(context.getSource().getServer())))
                 .then(Commands.literal("range").then(Commands.argument("blocks", IntegerArgumentType.integer(
@@ -47,6 +49,18 @@ public final class SurveyCommands {
         }
         data.configure(new SurveySettings(range, data.settings().concurrentProbes()));
         return show(source, data);
+    }
+
+    private static int atlas(CommandSourceStack source, BiConsumer<ServerPlayer, AtlasReport> send) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        var data = SurveyData.get(source.getServer());
+        if (data.readOnly()) {
+            return readOnly(source);
+        }
+        var progress = data.progress(player.getUUID());
+        SurveyServer.awardDiscoveries(player, progress);
+        send.accept(player, new AtlasReport(progress, data.settings().maximumBlocks()));
+        return 1;
     }
 
     private static int configureProbes(CommandSourceStack source, int probes) {

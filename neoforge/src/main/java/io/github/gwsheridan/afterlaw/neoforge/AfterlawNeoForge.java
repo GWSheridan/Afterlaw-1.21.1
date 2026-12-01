@@ -1,6 +1,8 @@
 package io.github.gwsheridan.afterlaw.neoforge;
 
+import io.github.gwsheridan.afterlaw.client.FoundationAtlasScreen;
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.AtlasReport;
 import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PhotometerBlock;
@@ -51,10 +53,11 @@ public final class AfterlawNeoForge {
             }
         });
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar(Integer.toString(Afterlaw.PROTOCOL))
-            .playToClient(SurveyReport.TYPE, SurveyReport.CODEC, (report, context) -> report.display(context.player())));
+            .playToClient(SurveyReport.TYPE, SurveyReport.CODEC, (report, context) -> report.display(context.player()))
+            .playToClient(AtlasReport.TYPE, AtlasReport.CODEC, (report, context) -> FoundationAtlasScreen.open(report)));
         var gameBus = NeoForge.EVENT_BUS;
         gameBus.addListener((RegisterCommandsEvent event) ->
-            SurveyCommands.register(event.getDispatcher(), PacketDistributor::sendToPlayer));
+            SurveyCommands.register(event.getDispatcher(), PacketDistributor::sendToPlayer, PacketDistributor::sendToPlayer));
         gameBus.addListener((ServerStartedEvent event) -> SurveyServer.start(event.getServer()));
         gameBus.addListener((ServerStoppedEvent event) -> SurveyServer.stop(event.getServer()));
         gameBus.addListener((ServerTickEvent.Post event) -> SurveyServer.tick(event.getServer()));

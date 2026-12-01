@@ -1,6 +1,7 @@
 package io.github.gwsheridan.afterlaw.fabric;
 
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
+import io.github.gwsheridan.afterlaw.game.AtlasReport;
 import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
 import io.github.gwsheridan.afterlaw.game.PhotometerBlock;
@@ -25,6 +26,7 @@ public final class AfterlawFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         PayloadTypeRegistry.playS2C().register(SurveyReport.TYPE, SurveyReport.CODEC);
+        PayloadTypeRegistry.playS2C().register(AtlasReport.TYPE, AtlasReport.CODEC);
         var gauge = Registry.register(BuiltInRegistries.ITEM, Afterlaw.PLUMB_GAUGE,
             new PlumbGauge(AfterlawFabric::sendReport));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
@@ -48,7 +50,7 @@ public final class AfterlawFabric implements ModInitializer {
             group.accept(photometer);
         });
         CommandRegistrationCallback.EVENT.register((commands, registries, environment) ->
-            SurveyCommands.register(commands, AfterlawFabric::sendReport));
+            SurveyCommands.register(commands, AfterlawFabric::sendReport, AfterlawFabric::sendAtlas));
         ServerLifecycleEvents.SERVER_STARTED.register(SurveyServer::start);
         ServerLifecycleEvents.SERVER_STOPPED.register(SurveyServer::stop);
         ServerTickEvents.END_SERVER_TICK.register(SurveyServer::tick);
@@ -59,6 +61,15 @@ public final class AfterlawFabric implements ModInitializer {
             ServerPlayNetworking.send(player, report);
         } else {
             player.displayClientMessage(Component.literal("Use the server's AFTERLAW version to view survey readings."), true);
+        }
+    }
+
+    private static void sendAtlas(ServerPlayer player, AtlasReport report) {
+        if (ServerPlayNetworking.canSend(player, AtlasReport.TYPE)) {
+            ServerPlayNetworking.send(player, report);
+        } else {
+            player.displayClientMessage(Component.translatableWithFallback("atlas.afterlaw.version",
+                "Use the server's AFTERLAW version to open the Foundation Atlas."), true);
         }
     }
 }

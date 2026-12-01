@@ -1,0 +1,14 @@
+{
+  "parent": "afterlaw:field_calibration",
+  "display": {
+    "icon": {"id": "minecraft:book"},
+    "title": {"translate": "advancement.afterlaw.researcher.title"},
+    "description": {"translate": "advancement.afterlaw.researcher.description"},
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {"trigger": "minecraft:impossible"}
+  }
+}

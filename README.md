@@ -94,6 +94,12 @@ Place two Matter, Probability or Entropy droppers at the same height, one block 
 
 Pulse one station to start a chain. After a successful operation, the linked stations try their own recipes with their own contents. A failed operation stops its branch. Each pulse checks up to eight droppers, including the first, and checks each dropper only once.
 
+## Foundation Atlas
+
+Run `/afterlaw atlas` to open your Gravity research journal. Select a discovery to see its requirements, and compare your short and long flight times under Baseline and Field. Use Search to find a discovery and Refresh to fetch your latest readings.
+
+Record both drop bands without a field and both bands in an active amethyst field to earn The Researcher. Use the same heights for the baseline and field measurements if you want to compare their times directly. Saved readings from earlier AFTERLAW versions count when you open the Atlas or check a survey.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
