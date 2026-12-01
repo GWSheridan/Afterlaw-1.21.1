@@ -32,6 +32,7 @@ public final class SurveyServer {
     private static final String CRITERION = "survey";
 
     private final Map<UUID, Probe> probes = new HashMap<>();
+    private final TimeTrials timeTrials = new TimeTrials();
     private final ProbeLawEngine laws;
 
     private SurveyServer(ProbeLawEngine laws) {
@@ -85,7 +86,13 @@ public final class SurveyServer {
         if (survey != null) {
             survey.probes.entrySet().removeIf(entry ->
                 entry.getValue().advance(server.getPlayerList().getPlayer(entry.getKey())));
+            survey.timeTrials.tick(server);
         }
+    }
+
+    static int startTimeTrial(ServerPlayer player) {
+        var survey = SERVERS.get(player.server);
+        return survey == null ? 0 : survey.timeTrials.start(player);
     }
 
     static void sendStatus(ServerPlayer player, SurveyData data, boolean field, BiConsumer<ServerPlayer, SurveyReport> send) {
@@ -114,7 +121,7 @@ public final class SurveyServer {
         }
     }
 
-    private static void award(ServerPlayer player, String path) {
+    static void award(ServerPlayer player, String path) {
         AdvancementHolder advancement = player.server.getAdvancements().get(Afterlaw.id(path));
         if (advancement != null) {
             player.getAdvancements().award(advancement, CRITERION);

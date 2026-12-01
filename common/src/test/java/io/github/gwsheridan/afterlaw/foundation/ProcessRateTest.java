@@ -2,9 +2,21 @@ package io.github.gwsheridan.afterlaw.foundation;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ProcessRateTest {
+    @Test
+    void timeResearchPreservesFirstReadingsAndSupportsEitherFieldTrialOrder() {
+        var slowed = TimeProgress.EMPTY.record(ProcessRate.SLOWED, 399);
+        assertFalse(TimeResearch.DILATION.completed(slowed));
+        var compared = slowed.record(ProcessRate.NORMAL, 200);
+        assertTrue(TimeResearch.DILATION.completed(compared));
+        assertTrue(TimeResearch.ACCELERATION.available(compared));
+        assertFalse(TimeResearch.TIMEKEEPER.completed(compared));
+        assertTrue(TimeResearch.TIMEKEEPER.completed(compared.record(ProcessRate.ACCELERATED, 100)));
+        assertSame(compared, compared.record(ProcessRate.SLOWED, 401));
+        assertThrows(IllegalArgumentException.class, () -> compared.record(ProcessRate.NORMAL, 0));
+    }
     @Test
     void emittersSelectRateAndOpposingEmittersCancel() {
         assertEquals(ProcessRate.NORMAL, ProcessRate.fromEmitters(false, false));

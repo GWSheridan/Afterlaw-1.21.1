@@ -96,9 +96,15 @@ Pulse one station to start a chain. After a successful operation, the linked sta
 
 ## Foundation Atlas
 
-Run `/afterlaw atlas` to open your Gravity research journal. Select a discovery to see its requirements, and compare your short and long flight times under Baseline and Field. Use Search to find a discovery and Refresh to fetch your latest readings.
+Run `/afterlaw atlas` to open your research journal and choose a chapter. In Gravity, select a discovery to see its requirements, and compare your short and long flight times under Baseline and Field. Use Search to find a discovery in the open chapter and Refresh to fetch your latest readings.
 
 Record both drop bands without a field and both bands in an active amethyst field to earn The Researcher. Use the same heights for the baseline and field measurements if you want to compare their times directly. Saved readings from earlier AFTERLAW versions count when you open the Atlas or check a survey.
+
+### Time chapter
+
+In a cold furnace, put one raw iron in the input slot and leave the fuel and output slots empty. Look at the furnace and run `/afterlaw time`, then add fuel. Stay nearby and keep the field steady until it finishes. Choose **Time** in the Atlas to review the readings.
+
+Record one normal, accelerated and slowed smelt to earn **Timekeeper**. Use a redstone block or a lapis block beside a waxed cut copper plate to set the furnace rate.
 
 ## Development builds
 

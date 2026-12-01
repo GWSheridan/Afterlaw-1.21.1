@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancement.afterlaw.furnace_baseline.title"
+    },
+    "description": {
+      "translate": "advancement.afterlaw.furnace_baseline.description"
+    },
+    "background": "minecraft:textures/block/cut_copper.png",
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

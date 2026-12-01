@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Afterlaw {
     public static final String ID = "afterlaw";
-    public static final int PROTOCOL = 3;
+    public static final int PROTOCOL = 4;
     public static final ResourceLocation PLUMB_GAUGE = id("plumb_gauge");
 
     private Afterlaw() {}

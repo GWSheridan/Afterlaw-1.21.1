@@ -1,0 +1,22 @@
+{
+  "parent": "afterlaw:furnace_baseline",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancement.afterlaw.time_dilation.title"
+    },
+    "description": {
+      "translate": "advancement.afterlaw.time_dilation.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

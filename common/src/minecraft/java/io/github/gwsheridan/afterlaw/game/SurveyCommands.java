@@ -21,6 +21,7 @@ public final class SurveyCommands {
             .then(Commands.literal("survey").executes(context -> survey(context.getSource(), false, send))
                 .then(Commands.literal("field").executes(context -> survey(context.getSource(), true, send))))
             .then(Commands.literal("atlas").executes(context -> atlas(context.getSource(), sendAtlas)))
+            .then(Commands.literal("time").executes(context -> SurveyServer.startTimeTrial(context.getSource().getPlayerOrException())))
             .then(Commands.literal("settings").requires(source -> source.hasPermission(2))
                 .executes(context -> show(context.getSource(), SurveyData.get(context.getSource().getServer())))
                 .then(Commands.literal("range").then(Commands.argument("blocks", IntegerArgumentType.integer(
@@ -59,7 +60,9 @@ public final class SurveyCommands {
         }
         var progress = data.progress(player.getUUID());
         SurveyServer.awardDiscoveries(player, progress);
-        send.accept(player, new AtlasReport(progress, data.settings().maximumBlocks()));
+        var time = TimeResearchData.get(source.getServer()).progress(player.getUUID());
+        TimeTrials.awardDiscoveries(player, time);
+        send.accept(player, new AtlasReport(progress, data.settings().maximumBlocks(), time));
         return 1;
     }
 

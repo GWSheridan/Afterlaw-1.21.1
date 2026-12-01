@@ -1,0 +1,22 @@
+{
+  "parent": "afterlaw:time_acceleration",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancement.afterlaw.timekeeper.title"
+    },
+    "description": {
+      "translate": "advancement.afterlaw.timekeeper.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true
+  },
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

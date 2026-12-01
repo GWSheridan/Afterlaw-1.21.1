@@ -39,7 +39,7 @@ public final class TimeFields {
         };
     }
 
-    private static ProcessRate rate(Level level, BlockPos position) {
+    static ProcessRate rate(Level level, BlockPos position) {
         BlockPos plate = position.below();
         if (!FoundationEnvironment.matches(level, plate, PLATES)) {
             return ProcessRate.NORMAL;
