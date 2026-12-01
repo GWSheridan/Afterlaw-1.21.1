@@ -82,6 +82,12 @@ Craft a Photometer from one daylight detector, one tinted glass block and one co
 
 Right-click with an empty hand to switch between light mode (sun face) and darkness mode (crescent face). Darkness mode subtracts the reading from 15. Tinted glass blocks the light path, and clear glass lets light through. Mine the Photometer with a pickaxe to collect it.
 
+## Copper treatment station
+
+Put a sideways-facing dropper on polished deepslate and place a copper block directly in front of its opening. Load one kind of reagent and pulse the dropper. Rotten flesh advances the copper by one oxidation stage, an amethyst shard reverses one stage, and honeycomb waxes the current stage.
+
+Each successful pulse consumes one reagent. The station keeps its contents if the load is mixed, the target is waxed or unsuitable, or the requested stage has already been reached. Supports include full copper blocks, stairs, slabs, doors, trapdoors, grates and bulbs.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

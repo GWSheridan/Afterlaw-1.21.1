@@ -1,5 +1,6 @@
 package io.github.gwsheridan.afterlaw.mixin;
 
+import io.github.gwsheridan.afterlaw.game.EntropyStation;
 import io.github.gwsheridan.afterlaw.game.MatterPress;
 import io.github.gwsheridan.afterlaw.game.ProbabilityPress;
 import net.minecraft.core.BlockPos;
@@ -18,12 +19,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class DropperPressMixin {
     @Inject(method = "dispenseFrom", at = @At("HEAD"), cancellable = true)
     private void afterlaw$pressOnPulse(ServerLevel level, BlockState state, BlockPos position, CallbackInfo callback) {
-        if (state.getValue(DispenserBlock.FACING) != Direction.DOWN) {
+        Direction facing = state.getValue(DispenserBlock.FACING);
+        if (facing == Direction.UP) {
             return;
         }
         var press = level.getBlockEntity(position, BlockEntityType.DROPPER).orElse(null);
-        if (press != null && (MatterPress.tryHandlePulse(level, position, press)
-            || ProbabilityPress.tryHandlePulse(level, position, press))) {
+        if (press == null) {
+            return;
+        }
+        boolean handled = facing == Direction.DOWN
+            ? MatterPress.tryHandlePulse(level, position, press) || ProbabilityPress.tryHandlePulse(level, position, press)
+            : EntropyStation.tryHandlePulse(level, position, facing, press);
+        if (handled) {
             callback.cancel();
         }
     }

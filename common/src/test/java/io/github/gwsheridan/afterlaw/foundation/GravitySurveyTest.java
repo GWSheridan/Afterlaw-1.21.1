@@ -75,6 +75,7 @@ class GravitySurveyTest {
         assertTrue(AfterlawApi.discipline(AfterlawApi.PROBABILITY).isPresent());
         assertTrue(AfterlawApi.discipline(AfterlawApi.RESONANCE).isPresent());
         assertTrue(AfterlawApi.discipline(AfterlawApi.LIGHT).isPresent());
+        assertTrue(AfterlawApi.discipline(AfterlawApi.ENTROPY).isPresent());
         assertThrows(IllegalArgumentException.class, () -> Identifier.parse("missing_namespace"));
         assertThrows(IllegalArgumentException.class, () -> Identifier.parse("Example:tides"));
         assertThrows(IllegalArgumentException.class, () ->
