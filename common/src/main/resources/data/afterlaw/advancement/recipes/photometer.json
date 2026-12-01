@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "minecraft:daylight_detector"}]}
+    }
+  },
+  "rewards": {"recipes": ["afterlaw:photometer"]}
+}

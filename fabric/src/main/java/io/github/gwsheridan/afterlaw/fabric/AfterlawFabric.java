@@ -3,6 +3,7 @@ package io.github.gwsheridan.afterlaw.fabric;
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
 import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
+import io.github.gwsheridan.afterlaw.game.PhotometerBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
@@ -40,7 +41,12 @@ public final class AfterlawFabric implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK, EnergyCellBlock.ID, EnergyCellBlock.createBlock());
         var cell = Registry.register(BuiltInRegistries.ITEM, EnergyCellBlock.ID, EnergyCellBlock.createItem());
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, EnergyCellBlock.ID, EnergyCellBlock.createType());
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(group -> group.accept(cell));
+        Registry.register(BuiltInRegistries.BLOCK, PhotometerBlock.ID, PhotometerBlock.createBlock());
+        var photometer = Registry.register(BuiltInRegistries.ITEM, PhotometerBlock.ID, PhotometerBlock.createItem());
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(group -> {
+            group.accept(cell);
+            group.accept(photometer);
+        });
         CommandRegistrationCallback.EVENT.register((commands, registries, environment) ->
             SurveyCommands.register(commands, AfterlawFabric::sendReport));
         ServerLifecycleEvents.SERVER_STARTED.register(SurveyServer::start);

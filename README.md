@@ -76,6 +76,12 @@ Place a note block on an amethyst block and a calibrated sculk sensor on a quart
 
 Feed the sensor's marked input face with a redstone signal matching the channel, or leave that face unpowered to receive every channel. Connect a lamp or machine to its output. The receiver listens for the prepared note blocks, and wool blocks the transmission.
 
+## Photometer
+
+Craft a Photometer from one daylight detector, one tinted glass block and one copper ingot in any crafting-grid arrangement. It reads the block light in the space directly above its top face once per second and outputs that value as redstone power. Lamps and torches count. Skylight is ignored, so it works indoors and in the Nether.
+
+Right-click with an empty hand to switch between light mode (sun face) and darkness mode (crescent face). Darkness mode subtracts the reading from 15. Tinted glass blocks the light path, and clear glass lets light through. Mine the Photometer with a pickaxe to collect it.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.

@@ -3,6 +3,7 @@ package io.github.gwsheridan.afterlaw.neoforge;
 import io.github.gwsheridan.afterlaw.game.Afterlaw;
 import io.github.gwsheridan.afterlaw.game.EnergyCellBlock;
 import io.github.gwsheridan.afterlaw.game.MatterBlock;
+import io.github.gwsheridan.afterlaw.game.PhotometerBlock;
 import io.github.gwsheridan.afterlaw.game.PlumbGauge;
 import io.github.gwsheridan.afterlaw.game.SurveyCommands;
 import io.github.gwsheridan.afterlaw.game.SurveyReport;
@@ -30,6 +31,8 @@ public final class AfterlawNeoForge {
             event.register(Registries.BLOCK, EnergyCellBlock.ID, EnergyCellBlock::createBlock);
             event.register(Registries.ITEM, EnergyCellBlock.ID, EnergyCellBlock::createItem);
             event.register(Registries.BLOCK_ENTITY_TYPE, EnergyCellBlock.ID, EnergyCellBlock::createType);
+            event.register(Registries.BLOCK, PhotometerBlock.ID, PhotometerBlock::createBlock);
+            event.register(Registries.ITEM, PhotometerBlock.ID, PhotometerBlock::createItem);
             for (MatterBlock material : MatterBlock.values()) {
                 event.register(Registries.BLOCK, material.id(), material::createBlock);
                 event.register(Registries.ITEM, material.id(), material::createItem);
@@ -40,6 +43,7 @@ public final class AfterlawNeoForge {
                 event.accept(BuiltInRegistries.ITEM.get(Afterlaw.PLUMB_GAUGE));
             } else if (event.getTabKey().equals(CreativeModeTabs.REDSTONE_BLOCKS)) {
                 event.accept(BuiltInRegistries.ITEM.get(EnergyCellBlock.ID));
+                event.accept(BuiltInRegistries.ITEM.get(PhotometerBlock.ID));
             } else if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
                 for (MatterBlock material : MatterBlock.values()) {
                     event.accept(material.item());

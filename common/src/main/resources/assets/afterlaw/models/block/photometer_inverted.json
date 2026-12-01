@@ -1,0 +1,4 @@
+{
+  "parent": "afterlaw:block/photometer",
+  "textures": {"top": "afterlaw:block/photometer_dark"}
+}

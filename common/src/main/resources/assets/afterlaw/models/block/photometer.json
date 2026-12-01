@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "afterlaw:block/photometer_bright",
+    "side": "afterlaw:block/photometer_side",
+    "bottom": "afterlaw:block/photometer_base"
+  }
+}

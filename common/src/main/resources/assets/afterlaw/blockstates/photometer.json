@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "inverted=false": {"model": "afterlaw:block/photometer"},
+    "inverted=true": {"model": "afterlaw:block/photometer_inverted"}
+  }
+}
