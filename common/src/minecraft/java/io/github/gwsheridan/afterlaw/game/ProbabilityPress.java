@@ -10,20 +10,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.DropperBlockEntity;
 
-public final class ProbabilityPress {
+final class ProbabilityPress {
     private static final TagKey<Block> BEDS = FoundationEnvironment.blockTag("probability_beds");
     private static final TagKey<Block> AMPLIFIERS = FoundationEnvironment.blockTag("probability_amplifiers");
     private static final ResourceLocation SEQUENCE = Afterlaw.id("probability_press");
 
     private ProbabilityPress() {}
 
-    public static boolean tryHandlePulse(ServerLevel level, BlockPos position, DropperBlockEntity press) {
+    static Outcome operate(ServerLevel level, BlockPos position, DropperBlockEntity press) {
         BlockPos bed = position.below();
         if (!FoundationEnvironment.matches(level, bed, BEDS)) {
-            return false;
+            return Outcome.UNHANDLED;
         }
-        level.levelEvent(assay(level, bed, press) ? 1000 : 1001, position, 0);
-        return true;
+        return Outcome.of(assay(level, bed, press));
     }
 
     private static boolean assay(ServerLevel level, BlockPos bed, DropperBlockEntity press) {

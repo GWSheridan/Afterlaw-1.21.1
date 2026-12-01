@@ -15,18 +15,16 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.Optional;
 
-public final class EntropyStation {
+final class EntropyStation {
     private static final TagKey<Block> BEDS = FoundationEnvironment.blockTag("entropy_beds");
 
     private EntropyStation() {}
 
-    public static boolean tryHandlePulse(ServerLevel level, BlockPos position, Direction facing, DropperBlockEntity station) {
+    static Outcome operate(ServerLevel level, BlockPos position, Direction facing, DropperBlockEntity station) {
         if (!FoundationEnvironment.matches(level, position.below(), BEDS)) {
-            return false;
+            return Outcome.UNHANDLED;
         }
-        boolean applied = treatCopper(level, position.relative(facing), station);
-        level.levelEvent(applied ? 1000 : 1001, position, 0);
-        return true;
+        return Outcome.of(treatCopper(level, position.relative(facing), station));
     }
 
     private static boolean treatCopper(ServerLevel level, BlockPos target, DropperBlockEntity station) {

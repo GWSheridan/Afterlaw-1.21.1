@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.DropperBlockEntity;
 import java.util.List;
 import java.util.function.Supplier;
 
-public final class MatterPress {
+final class MatterPress {
     private static final TagKey<Block> BEDS = FoundationEnvironment.blockTag("matter_press_beds");
     private static final List<Recipe> RECIPES = List.of(
         new Recipe(List.of(new Ingredient(Items.SAND, 1), new Ingredient(Items.CLAY_BALL, 4)), () -> Items.TERRACOTTA),
@@ -22,12 +22,11 @@ public final class MatterPress {
 
     private MatterPress() {}
 
-    public static boolean tryHandlePulse(ServerLevel level, BlockPos position, DropperBlockEntity press) {
+    static Outcome operate(ServerLevel level, BlockPos position, DropperBlockEntity press) {
         if (!FoundationEnvironment.matches(level, position.below(), BEDS)) {
-            return false;
+            return Outcome.UNHANDLED;
         }
-        level.levelEvent(runRecipe(press) ? 1000 : 1001, position, 0);
-        return true;
+        return Outcome.of(runRecipe(press));
     }
 
     private static boolean runRecipe(DropperBlockEntity press) {

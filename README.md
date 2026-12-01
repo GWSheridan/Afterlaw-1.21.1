@@ -88,6 +88,12 @@ Put a sideways-facing dropper on polished deepslate and place a copper block dir
 
 Each successful pulse consumes one reagent. The station keeps its contents if the load is mixed, the target is waxed or unsuitable, or the requested stage has already been reached. Supports include full copper blocks, stairs, slabs, doors, trapdoors, grates and bulbs.
 
+## Causality links
+
+Place two Matter, Probability or Entropy droppers at the same height, one block apart. Fill the gap with a waxed copper grate and put a copper bulb directly below it. Use a redstone pulse to light the bulb and enable that link.
+
+Pulse one station to start a chain. After a successful operation, the linked stations try their own recipes with their own contents. A failed operation stops its branch. Each pulse checks up to eight droppers, including the first, and checks each dropper only once.
+
 ## Development builds
 
 Use Java 21 to run Minecraft. The Gradle plugins require a Java 25 JDK for the build launcher and a Java 21 JDK for compilation and tests. Set `JAVA_HOME` to the Java 25 installation and make Java 21 discoverable by Gradle. Use `./gradlew build` on Linux or macOS and `gradlew.bat build` on Windows.
